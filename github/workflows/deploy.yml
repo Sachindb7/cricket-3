@@ -1,0 +1,32 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main # Change this to your main branch name (e.g., 'master' if needed)
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Dependencies
+        run: npm install
+
+      - name: Run Build and Deploy Script
+        # This command runs the 'deploy' script from package.json
+        run: npm run deploy
+        env:
+          # This token allows the action to push to the gh-pages branch
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          
+      - name: Wait for GitHub Pages Cache
+        run: echo "Deployment process initiated. Please wait 1-2 minutes for GitHub Pages to reflect changes."
